@@ -112,6 +112,10 @@ textarea::placeholder{color:#ebbbd8}
 .party .small{max-width:85vw;text-wrap:balance;line-height:1.4}
 .party .label{color:#fff0cd}
 @media(max-width:650px){#games button{padding:.65em .86em;font-size:1.04em}.party h2{font-size:7vw}.cast{font-size:7vw}.party h1{font-size:14vw}.party main{gap:3vh}.party .row{flex-wrap:wrap}}
+.party main.social{gap:2.5vh}
+.social h2{font-size:min(4.7vw,6.65vh);max-width:89vw}
+.toast{background:#370d36a8;border:1px solid #ffda8077;color:#ffdf8a;border-radius:1em;padding:.7em 1.15em;max-width:88vw;text-wrap:balance;line-height:1.25}
+@media(max-aspect-ratio:1/1){.social h2{font-size:6.6vw}.party .settings{font-size:.88em}.party .small{font-size:1em}}
 </style>
 <div id="app"><header><nav id="games" aria-label="Choose a game"><button id="sync">In Sync</button><button id="off">Off Script</button></nav><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M14 1h9l-6 11h11L8 31l5-14H4z"/></svg>In Sync</div><div class="row"><button id="standingsButton" hidden>Leaderboard <kbd class="keys">L</kbd></button><button id="audio" aria-label="Toggle music"></button><button id="full" class="icon" title="Fullscreen (F)" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></header><main></main><dialog id="rules" aria-labelledby="rulesTitle">
 <h2 id="rulesTitle">How to play</h2>
@@ -402,8 +406,9 @@ function results(){
  order.forEach(i=>$('.grid').append(card(i,1+order.findIndex(j=>score(j)===score(i)))));
  $('#back').onclick=home;$('#go').onclick=start;foot.innerHTML=''
 }
-const groups=[["What\u2019s the most effort you\u2019ve put into making something look accidental?", "Describe your last bad date in the style of a one-star review.", "What\u2019s a completely harmless thing that gives you the ick?", "What\u2019s the dumbest thing you\u2019ve done because someone was attractive?", "What\u2019s a lie you told once and then had to keep up for weeks?", "What\u2019s the weirdest thing you\u2019ve done to avoid a conversation?", "What\u2019s the most embarrassing thing you used to think was cool?", "What\u2019s the pettiest reason you\u2019ve muted someone?", "What\u2019s the worst advice you\u2019ve given and would probably give again?", "What was your most unnecessary purchase this year? Defend it.", "What\u2019s the strangest compliment you still think about?", "Which of your habits would get you voted out of a shared flat?"], ["Take turns naming things people say just before leaving a party. First repeat loses.", "Each give a terrible first-date idea. The room picks the worse one.", "One of you missed a flight. The other is the airline. You have 20 seconds to negotiate.", "Take turns naming Bollywood films with a number in the title. No repeats.", "Each pitch a new name for this group chat. The room picks the winner.", "One of you is selling a used toothbrush. The other has three questions before deciding.", "Take turns naming things you can buy for \u20b920. First person to hesitate loses.", "Give the same imaginary restaurant a one-star and a five-star review. Agree on the food first.", "One of you starts an apology. Alternate one word at a time until the room accepts it.", "Each invent a pickup line using an object in this room. Everyone votes.", "Take turns naming things people do when a lift gets awkward. No repeats.", "Each give a different excuse for missing the same wedding. Who\u2019s more convincing?"], ["You see a friend\u2019s partner on a dating app. Tell your friend immediately or investigate first?", "Your date says \u201clet\u2019s split it\u201d after ordering twice as much. Split evenly or itemise?", "Would you rather share your search history or every voice note you sent last month?", "Is it okay to leave a house party without saying goodbye?", "You get free flights for life or free food delivery for life. Which one?", "Is replying \u201chaha\u201d to a long message worse than leaving it on read?", "Your ex invites you to their wedding. Go for the food or stay home?", "Who gets the armrests on a plane? Middle seat or first come, first served?", "You\u2019re an hour early for a date. Admit it or walk around the block?", "Would you rather hear what people say when you leave or see their first impression of you?", "A friend spoils the finale in the group chat. Forgivable or grounds for removal?", "Can you call dibs on the front seat if you\u2019re the last person downstairs?"], ["Who could talk their way into the VIP section with absolutely no proof?", "Who would make the best detective with just a first name and a blurry photo?", "Who would leave for a weekend trip and accidentally move there?", "Who looks most likely to have a secret talent that pays surprisingly well?", "Who could convince the entire group to order a second dinner?", "Who would thrive on a reality show without realising they\u2019re being filmed?", "Who would be the calmest person to get stuck in a lift with?", "Who could bargain down the price of a fixed-price item?", "Who would get invited to a stranger\u2019s wedding on a train ride?", "Who would you trust to reply to a risky text on your behalf?", "Who would have the most convincing fake identity at a school reunion?", "Who could turn a five-minute errand into a three-hour story?"], ["Go around naming things you\u2019d hide before a landlord inspection.", "Name songs with a city in the lyrics. Sing the line if challenged.", "Name things people do to look busy when their boss walks past.", "Name fictional characters you\u2019d never lend money to. Give a reason.", "Name things that appear in every Indian wedding video.", "Name reasons a Goa plan dies in the group chat.", "Name things people claim they\u2019ll do after just one more episode.", "Name an object you\u2019d hate to find in your food. Each one must be smaller than the last.", "Name things that are fine to say to a dog but terrible to say on a date.", "Name things that always seem to go missing at a house party.", "Name something you can say both at a wedding and during a cricket match.", "Name foods you can eat without cutlery. Each answer must start with a different letter."]];
+const groups=[["Who here would you trust to pick a date for you? What\u2019s the one rule you\u2019d give them?", "You need a fake plus-one for a family wedding. Who here could sell the story to your mum?", "Which two people here do you think would\u2019ve been inseparable in school?", "Who here would you let write the first message to your crush? Let them pitch one out loud.", "Who in this room would you most like to see in their school uniform era? Guess their haircut.", "Who would you take to a party where you know absolutely nobody? What\u2019s their opening move?", "You can see one person\u2019s Spotify Wrapped. Whose do you pick? Guess their top artist.", "Who here would be your best flatmate? Give them fair warning about your worst habit.", "Whose parents would you want to hear a childhood story from? Guess what they\u2019d tell us.", "Who here could you see yourself having a three-hour airport conversation with? About what?", "Who would you ask for a second opinion on a risky outfit? Would they tell you the truth?", "You and someone here have to split \u20b910 lakh or take a mystery trip. Who\u2019s coming, and what do you pick?"], ["Who\u2019s more likely to say \u201cI\u2019m outside\u201d while still looking for their keys?", "Who would find out a date\u2019s entire life story before the starters arrive?", "Who\u2019s more likely to have a photo of themselves with a celebrity nobody believes they met?", "Who\u2019s more likely to get a crush on someone just because they smell good?", "Who would say \u201cI don\u2019t want anything serious\u201d and be planning a holiday together by Sunday?", "Who\u2019s more likely to have a completely different accent on a work call?", "Who would be more likely to draft a breakup text in the Notes app and ask three friends to edit it?", "Who\u2019s more likely to accidentally like a photo from 2017 and then deactivate their account?", "Who would start a conversation in a lift and come out with weekend plans?", "Who\u2019s more likely to keep a straight face when a friend introduces their terrible new date?", "Who\u2019s more likely to have an ex saved under a restaurant\u2019s name?", "Who would you bet has the more embarrassing first email address?"], ["Have you ever taken the long way somewhere just to walk past a crush?", "Have you ever said \u201cjust saw this\u201d after discussing the message with a friend for an hour?", "Have you ever made up a reason to leave a date in the first 20 minutes?", "Have you ever posted a story for one person and checked if they saw it?", "Have you ever pretended you\u2019d never heard of someone you\u2019d already looked up?", "Have you ever had to ask a friend how to pronounce the name of someone you were seeing?", "Have you ever gone to a party because of one person who didn\u2019t show up?", "Have you ever agreed to plans because you were sure they\u2019d get cancelled?", "Have you ever given someone a code name and forgotten their real one?", "Have you ever sent a screenshot to the person you were talking about?", "Have you ever been in a group chat formed specifically to plan a reply?", "Have you ever gone on a date and then disagreed about whether it was a date?"], ["Who here could flirt their way out of a parking fine and come back with a date?", "Who would you send to check if your crush is single without making it obvious?", "Who here looks like they\u2019ve flown to another city for someone they were \u201cjust talking to\u201d?", "Who in this room could make \u201creached home?\u201d sound like a marriage proposal?", "Who here looks like they\u2019ve had a stranger confess their entire life story on a flight?", "Who here could tell you a couple is secretly dating just by watching them order dinner?", "Who here could get a phone number while waiting for their dosa token?", "Who in this room looks like they\u2019ve had a holiday romance nobody back home knows about?", "Who here would say \u201cI\u2019m done with dating\u201d and turn up engaged next month?", "Who would you put on speaker to get you out of a terrible date?", "Who here could have a whole relationship with someone they see only at the gym?", "Who in this room would you cast as the ex who shows up right before the interval?"], ["Who here would accidentally introduce two people who\u2019d already matched on Hinge?", "Who would you trust to tell you if your \u201ccasual\u201d text sounds like a legal notice?", "Who here could walk into the wrong sangeet and still end up in the family photos?", "Who in this room would have a second outfit ready in the cab just in case?", "Who here could turn \u201clet\u2019s grab chai\u201d into a sunrise drive to another state?", "Who here do you think has a great story about why they\u2019re banned from somewhere?", "Who here looks like they have a Notes app list of names for their future caf\u00e9?", "Who in this room could get their parents to cover for them on a date?", "Who here would know the DJ personally at a club they\u2019ve never been to?", "Who would you trust to invent a believable story about how the two of you met?", "Who here would become best friends with your mum while you\u2019re still finding your keys?", "Who in this room would you bet has already made plans with someone they just met tonight?"]];
 const games=$('#games'),logo=$('.brand'),originalGuide=$('#rules').innerHTML;
+let drinks=false;
 let guestText='',limit=20,guests=[],partyDeck=[],pos=0;
 function theme(party){
  $('#app').classList.toggle('party',party);
@@ -417,14 +422,16 @@ $('#off').onclick=()=>{if(phase==='home'){readSettings();partyHome()}};
 function partyHome(){
  phase='partyHome';theme(true);hush();lock?.release();main.className='';
  main.innerHTML=`<div class="hero">${pal(false)}<h1>OFF<span>SCRIPT</span></h1>${pal(true)}</div>
- <p class="intro">One screen. Random names. The whole room plays.</p>
- <div class="row settings"><label>Cards <select id="length">${opts([10,20,30,45,60],limit)}</select></label></div>
+ <p class="intro">First impressions, room votes and stories worth telling.</p>
+ <div class="row settings"><label>Cards <select id="length">${opts([10,20,30,45,60],limit)}</select></label><label>Mode <select id="mode"><option value="classic">Classic</option><option value="drinks">Drinks</option></select></label></div>
  <div class="row homeActions"><button id="go" class="cta">Add players ${arrow}</button><button id="how">How to play</button></div>`;
  foot.innerHTML='<span>3–24 players · 60 cards</span><span class="keys">No teams or scores needed</span>';
+ $('#mode').value=drinks?'drinks':'classic';
+ $('#mode').onchange=()=>{drinks=$('#mode').value==='drinks'};
  $('#length').onchange=()=>limit=+$('#length').value;
  $('#go').onclick=guestSetup;
  $('#how').onclick=()=>{
- $('#rules').innerHTML=`<h2 id="rulesTitle">How to play</h2><ol><li><strong>Add names.</strong> Gather around one screen and enter everyone’s first name or nickname.</li><li><strong>Follow the card.</strong> It can pick one storyteller, two challengers or the whole room. For votes, decide in secret and reveal together.</li><li><strong>Set your own pace.</strong> Anyone can pass. Hit Next or press Space when the room is ready.</li></ol><p>No points to keep and no host needed.</p><form method="dialog"><button class="cta" autofocus>Got it</button></form>`;
+ $('#rules').innerHTML=`<h2 id="rulesTitle">How to play</h2><ol><li><strong>Add names.</strong> Gather around one screen and enter everyone’s first name or nickname.</li><li><strong>Follow the card.</strong> Point on three for room votes. If two names appear, choose between them. Let someone explain their pick, then hear the real story.</li><li><strong>Set your own pace.</strong> Anyone can pass. Hit Next or press Space when the room is ready.</li></ol><p>Drinks mode adds optional sip cues every third card, starting on the first. Any drink counts. Passing is always free.</p><form method="dialog"><button class="cta" autofocus>Got it</button></form>`;
  $('#rules').showModal();$('#rules').scrollTop=0}
 }
 function guestSetup(){
@@ -446,10 +453,12 @@ function deal(){
  function pick(exclude){if(!bag.length)bag=shuffle(guests.slice());const j=bag.findIndex(n=>n!==exclude);return bag.splice(j,1)[0]}
  partyDeck=[];pos=0;
  while(partyDeck.length<limit){
- let order=shuffle([0,1,2,3,4]);if(order[0]===lastKind)order.reverse();
+ const votes=shuffle([3,4]),others=shuffle([0,1,2]);
+ let order=partyDeck.length?[others[0],votes[0],others[1],votes[1],others[2]]:[votes[0],others[0],votes[1],others[1],others[2]];
+ if(order[0]===lastKind)[order[0],order[2]]=[order[2],order[0]];
  for(let k of order){
  let who='Everyone';
- if(k===0||k===1||k===4){who=pick();if(k===1)who+=' & '+pick(who);if(k===4)who+=' starts'}
+ if(k===0||k===1){who=pick();if(k===1)who+=' & '+pick(who)}
  partyDeck.push({k,who,text:sets[k].pop()});lastKind=k;
  if(partyDeck.length===limit)break
  }}
@@ -457,15 +466,30 @@ function deal(){
 }
 function showParty(){
  phase='party';let {k,who,text}=partyDeck[pos];music.reveal();
- main.innerHTML=`<div class="label">Card ${pos+1} / ${limit} · ${['Spotlight','Head to head','Pick a side','Room vote','Around the room'][k]}</div><div class="cast"></div><h2 class="pop"></h2><p class="small">${['Tell the story or pass.','The rest of the room decides any disputes.','Thumbs up for the first option or yes. Thumbs down for the other.','Point on three. Whoever gets the most votes gets a rebuttal.','Go clockwise. No repeats. Stop when someone gets stuck.'][k]}</p><div class="row"><button id="prev" ${pos?'':'disabled'}>Previous</button><button class="cta" id="go">${pos+1===limit?'Finish':'Next card'} ${arrow}</button></div>`;
+ const hint=[
+ 'Pick someone in the room and tell us why. They get the last word.',
+ 'Everyone point to one of these two on three. Did they pick each other?',
+ 'Hands up if you have. Anyone want to tell the story?',
+ 'Point on three. One voter explains their pick. Were they right?',
+ 'Point on three. Whoever gets the most votes can confirm or deny.'
+ ][k];
+ const cue=drinks&&pos%3===0?[
+ 'You and your pick can clink glasses and take a sip.',
+ 'Picked the same person as the player on your left? Take a sip if you like.',
+ 'Hand up? Cheers to everyone with the same story. Sip if you like.',
+ 'If two of you pointed at each other, share a toast and an optional sip.',
+ 'Backed the top pick? Raise your glass and sip if you like.'
+ ][k]:'';
+ main.className='social'; 
+ main.innerHTML=`<div class="label">Card ${pos+1} / ${limit} · ${['Pick someone','Between these two','Hands up','Room vote','Room vote'][k]}</div><div class="cast"></div><h2 class="pop"></h2><p class="small">${hint}</p>${cue?'<div class="toast">'+cue+'</div>':''}<div class="row"><button id="prev" ${pos?'':'disabled'}>Previous</button><button class="cta" id="go">${pos+1===limit?'Finish':'Next card'} ${arrow}</button></div>`;
  $('.cast').textContent=who;$('h2').textContent=text;
  $('#prev').onclick=()=>{pos--;showParty()};
  $('#go').onclick=()=>{if(++pos<limit)showParty();else partyDone()};
- foot.innerHTML='<button class="quiet" id="quit">End game</button><span>Pass anytime · No points</span>';
+ foot.innerHTML=`<button class="quiet" id="quit">End game</button><span>${drinks?'Any drink counts · Sip or pass':'Pass anytime · No points'}</span>`;
  $('#quit').onclick=()=>{if(confirm('End this game?'))partyHome()}
 }
 function partyDone(){
- phase='partyDone';lock?.release();hush();
+ main.className='';phase='partyDone';lock?.release();hush();
  main.innerHTML=`<div class="label">${limit} cards played</div><h2>That’s a wrap!</h2><div class="row"><button id="back">Game menu</button><button id="go" class="cta">Shuffle again ${arrow}</button></div>`;
  foot.innerHTML='';$('#back').onclick=partyHome;$('#go').onclick=deal
 }
