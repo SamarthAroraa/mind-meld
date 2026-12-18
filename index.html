@@ -86,8 +86,28 @@ header{padding-inline:2vw;font-size:3.45vw}header button{padding:.8em}
 #standings{width:96vw}.standing{grid-template-columns:2em 1fr 2em}.standing small{display:none}
 #standings h2{font-size:7vw}#standingsButton .keys{display:none}
 }
+#rules{width:min(92vw,103vh);max-height:92dvh;border:1px solid #ffffff66;border-radius:1.4em;background:linear-gradient(145deg,#512399,#221041);color:inherit;padding:3.4vmin 4vmin;font-size:clamp(16px,2.6vmin,40px);line-height:1.38}
+#rules::backdrop{background:#130626c9;backdrop-filter:blur(7px)}
+#rules h2{text-align:center;font-size:2em;color:#ffdc6a}
+#rules ol{padding:0;list-style:none;counter-reset:steps}
+#rules li{counter-increment:steps;position:relative;padding-left:2.7em;margin:.9em 0}
+#rules li:before{content:counter(steps);position:absolute;left:0;background:var(--lime);color:var(--ink);font:1.1em/1.8 Paytone;width:1.8em;border-radius:50%;text-align:center}
+#rules strong{color:var(--pink);font:1.06em Paytone}
+#rules p{border-radius:.8em;background:#ffffff12;padding:.8em 1em;text-align:center}
+#rules .cta{margin:1em auto .25em;font-size:1.1em}
+#how{font-size:1em;min-height:2.9em}
+@media(max-width:550px){.homeActions{flex-direction:column;gap:2vh}#how{min-height:0;font-size:.94em}#rules{padding:1.2em}}
 </style>
-<div id="app"><header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M14 1h9l-6 11h11L8 31l5-14H4z"/></svg>Mind Meld</div><div class="row"><button id="standingsButton" hidden>Leaderboard <kbd class="keys">L</kbd></button><button id="audio" aria-label="Toggle music"></button><button id="full" class="icon" title="Fullscreen (F)" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></header><main></main><dialog id="standings" aria-labelledby="standtitle"><h2 id="standtitle">Leaderboard</h2><p id="boardnote"></p><div id="ranks"></div><button class="cta" id="return">Back to game</button></dialog><footer></footer></div>
+<div id="app"><header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M14 1h9l-6 11h11L8 31l5-14H4z"/></svg>Mind Meld</div><div class="row"><button id="standingsButton" hidden>Leaderboard <kbd class="keys">L</kbd></button><button id="audio" aria-label="Toggle music"></button><button id="full" class="icon" title="Fullscreen (F)" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></header><main></main><dialog id="rules" aria-labelledby="rulesTitle">
+<h2 id="rulesTitle">How to play</h2>
+<ol>
+<li><strong>Pair up.</strong> Everyone needs a pen and paper. Choose the number of questions and seconds per question, then set up your teams.</li>
+<li><strong>Think like your partner.</strong> When a question appears, each person secretly writes one answer before time runs out. No talking or hints!</li>
+<li><strong>Reveal together.</strong> Show your answers when the timer ends. Choose Match for one point or No match for zero. The same answer in different words counts.</li>
+<li><strong>Go for the most points.</strong> If teams tie for first, they play extra questions until one team wins.</li>
+</ol>
+<p>“Name a pizza topping.”<br>Both wrote “mushrooms”? That’s a match!</p>
+<form method="dialog"><button class="cta" autofocus>Got it</button></form></dialog><dialog id="standings" aria-labelledby="standtitle"><h2 id="standtitle">Leaderboard</h2><p id="boardnote"></p><div id="ranks"></div><button class="cta" id="return">Back to game</button></dialog><footer></footer></div>
 <script>
 // Original 104 BPM electric piano groove. All sound is synthesized locally.
 (() => {
@@ -367,7 +387,7 @@ function results(){
  order.forEach(i=>$('.grid').append(card(i,1+order.findIndex(j=>score(j)===score(i)))));
  $('#back').onclick=home;$('#go').onclick=start;foot.innerHTML=''
 }
-function home(){showBoard.hidden=true;main.className='';phase='home';cancelAnimationFrame(raf);hush();lock?.release();main.innerHTML=`<div class="hero">${pal(false)}<h1>MIND<span>MELD</span></h1>${pal(true)}</div><p class="intro">Pair up. Write in secret. Match for a point.</p><div class="row settings"><label>Questions <select id="total">${opts([5,10,15,20,25,30,40,50,75,100],total)}</select></label><label>Seconds <select id="secs">${opts([5,7,10,15,20],secs)}</select></label></div><button class="cta" id="go">Set up teams ${arrow}</button>`;$('#go').onclick=setup;foot.innerHTML='<button class="quiet" id="quick">Play without scores</button><span class="keys"><kbd>Space</kbd> Set up &nbsp; <kbd>F</kbd> Fullscreen</span>';$('#quick').onclick=()=>{readSettings();scoring=false;start()}}
+function home(){showBoard.hidden=true;main.className='';phase='home';cancelAnimationFrame(raf);hush();lock?.release();main.innerHTML=`<div class="hero">${pal(false)}<h1>MIND<span>MELD</span></h1>${pal(true)}</div><p class="intro">Pair up. Write in secret. Match for a point.</p><div class="row settings"><label>Questions <select id="total">${opts([5,10,15,20,25,30,40,50,75,100],total)}</select></label><label>Seconds <select id="secs">${opts([5,7,10,15,20],secs)}</select></label></div><div class="row homeActions"><button class="cta" id="go">Set up teams ${arrow}</button><button id="how" aria-haspopup="dialog">How to play</button></div>`;$('#how').onclick=()=>{$('#rules').showModal();$('#rules').scrollTop=0};$('#go').onclick=setup;foot.innerHTML='<button class="quiet" id="quick">Play without scores</button><span class="keys"><kbd>Space</kbd> Set up &nbsp; <kbd>F</kbd> Fullscreen</span>';$('#quick').onclick=()=>{readSettings();scoring=false;start()}}
 function start(){showBoard.hidden=!scoring;active=Array.from({length:count},(_,i)=>i);historyRows=[];play();deck=prompts.slice();for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}round=0;navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});next()}
 function footer(){foot.innerHTML='<button class="quiet" id="quit">End game</button><span class="keys"><kbd>Space</kbd> '+(phase==='write'?'Pause':phase==='paused'?'Resume':'Continue')+' &nbsp; <kbd>M</kbd> Music &nbsp; <kbd>F</kbd> Fullscreen</span>';$('#quit').onclick=()=>{let active=phase==='write';if(active)pause();if(confirm('End this game and return to setup?'))home();else if(active)pause()}}
 function next(){if(round>=total && phase==='reveal')return checkFinish();if(round===deck.length)replenish();round++;phase='write';main.className='';main.innerHTML=`<div class="label">${roundText()}</div><h2 class="pop">${deck[round-1]}</h2><div class="count" id="time">${secs}</div><div class="track"><div id="fill"></div></div><div class="row"><button id="pause">Ⅱ &nbsp; Pause</button><button id="skip">New prompt ↻</button></div>`;$('#pause').onclick=pause;$('#skip').onclick=()=>{cancelAnimationFrame(raf);let old=deck.splice(round-1,1)[0];deck.push(old);round--;next()};if(round===deck.length)$('#skip').remove();footer();last=secs;end=performance.now()+secs*1000;frame()}
@@ -375,7 +395,7 @@ function frame(){remaining=Math.max(0,end-performance.now());if(!remaining){reve
 function pause(){if(phase==='write'){cancelAnimationFrame(raf);phase='paused';$('#pause').textContent='▶  Resume';$('#time').textContent='Paused';hush()}else if(phase==='paused'){phase='write';play();$('#pause').textContent='Ⅱ  Pause';end=performance.now()+remaining;last=0;frame()}footer()}
 function reveal(){phase='reveal';music.reveal();if(scoring)return scoringScreen();main.innerHTML=`<div class="label">${roundText()}</div><h2>${deck[round-1]}</h2><div class="show pop">Show your answers!</div><p class="small">One point for each pair that matched.</p><button class="cta" id="go">${round===total?'Finish game':'Next question'} ${arrow}</button>`;$('#go').onclick=next;footer()}
 function finish(){showBoard.hidden=true;phase='done';music.reveal();lock?.release();if(scoring)return results();main.innerHTML=`<div class="label">${total} questions played</div><h2>Who matched the most?</h2><p>Count your points out of ${total}.</p><button class="cta" id="go">Play again ${arrow}</button>`;$('#go').onclick=home;foot.innerHTML=''}
-document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT'].includes(e.target.tagName))return;let k=e.key.toLowerCase();if(k==='l'&&!showBoard.hidden){e.preventDefault();if(!e.repeat)toggleBoard();return}if(standings.open)return;if(![' ','m','f','arrowright'].includes(k))return;e.preventDefault();if(e.repeat)return;if(k==='m')$('#audio').click();else if(k==='f')$('#full').click();else if(['write','paused'].includes(phase)){if(k===' ')pause()}else $('#go')?.click()});
+document.addEventListener('keydown',e=>{if($('#rules').open||e.target.id==='how'&&e.key===' '||e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT'].includes(e.target.tagName))return;let k=e.key.toLowerCase();if(k==='l'&&!showBoard.hidden){e.preventDefault();if(!e.repeat)toggleBoard();return}if(standings.open)return;if(![' ','m','f','arrowright'].includes(k))return;e.preventDefault();if(e.repeat)return;if(k==='m')$('#audio').click();else if(k==='f')$('#full').click();else if(['write','paused'].includes(phase)){if(k===' ')pause()}else $('#go')?.click()});
 document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')e.target.blur()});audioUI();home();
 </script></html>
 
